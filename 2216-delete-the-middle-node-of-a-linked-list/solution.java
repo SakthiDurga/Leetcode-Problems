@@ -10,19 +10,19 @@
  */
 class Solution {
     public ListNode deleteMiddle(ListNode head) {
+        if(head == null || head.next == null) return null;
+        int length = 0;
         ListNode curr = head;
-        int len = 0;
         while(curr != null){
-            len++;
+            length++;
             curr = curr.next;
-        }
-        if(len == 1){
-            return null;
         }
         curr = head;
-        int mid = len / 2;
-        for(int i = 0; i < mid-1; i++){
+        int middle =(int)Math.floor(length/2);
+        int i=0;
+        while(i < middle-1){
             curr = curr.next;
+            i++;
         }
         curr.next = curr.next.next;
         return head;
